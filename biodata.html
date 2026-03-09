@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Undangan Pernikahan Rani & Rendi</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family: Arial, sans-serif;
+background-image:url("pernikahanrani.jpeg");
+background-size:cover;
+background-position:center;
+color:white;
+text-align:center;
+}
+
+.overlay{
+background:rgba(0,0,0,0.55);
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+h1{
+font-family:'Great Vibes', cursive;
+font-size:55px;
+margin-bottom:20px;
+}
+
+button{
+padding:15px 35px;
+font-size:18px;
+border:none;
+border-radius:30px;
+background:#d4a373;
+color:white;
+cursor:pointer;
+}
+
+button:hover{
+background:#c38e62;
+}
+
+#content{
+display:none;
+max-width:700px;
+margin-top:30px;
+}
+
+.script{
+font-family:'Great Vibes', cursive;
+font-size:40px;
+margin:25px 0;
+}
+
+.countdown{
+font-size:28px;
+margin-top:25px;
+font-weight:bold;
+}
+
+.save{
+font-size:20px;
+margin-top:15px;
+letter-spacing:3px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+<h1>Rani dan Rendi</h1>
+
+<button onclick="bukaUndangan()">Buka Undangan</button>
+
+<div id="content">
+
+<p>
+"Di antara miliaran manusia, hati kami memilih untuk berlabuh satu sama lain.
+Kami percaya bahwa cinta bukan hanya tentang menatap satu sama lain,
+tetapi menatap ke arah yang sama.
+Dengan penuh rasa syukur dan kebahagiaan, kami,"
+</p>
+
+<div class="script">Rania & Rendi</div>
+
+<p>
+mengundang Bapak/Ibu/Saudara/i untuk menjadi saksi pengikat
+janji suci kami dalam acara pernikahan.
+</p>
+
+<p>
+<strong>Hari & Tanggal:</strong> Jum'at, 02/12/2026<br>
+<strong>Waktu:</strong> Jam 08.00 - Selesai<br>
+<strong>Tempat:</strong> Rumah Mempelai Wanita<br>
+Jalan Anggrek Desa Kenangan Kecamatan Kedanyang
+</p>
+
+<p>
+"Kehadiran dan doa restu Anda adalah kado terindah bagi kami
+yang akan memulai perjalanan hidup bersama.
+Terima kasih atas cinta dan dukungan yang tak terhingga."
+</p>
+
+<div class="countdown" id="countdown"></div>
+<div class="save">SAVE THE DATE</div>
+
+</div>
+
+</div>
+
+<script>
+
+function bukaUndangan(){
+document.getElementById("content").style.display="block";
+}
+
+var target = new Date("Dec 2, 2026 08:00:00").getTime();
+
+var x = setInterval(function(){
+
+var now = new Date().getTime();
+var distance = target - now;
+
+var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+document.getElementById("countdown").innerHTML =
+days + " Hari " + hours + " Jam " + minutes + " Menit " + seconds + " Detik";
+
+if(distance < 0){
+clearInterval(x);
+document.getElementById("countdown").innerHTML = "Acara Telah Dimulai";
+}
+
+},1000);
+
+</script>
+
+</body>
+</html>
